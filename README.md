@@ -1,66 +1,29 @@
-## Foundry
+<!-- add centered logo at top -->
+<p align="center">
+  <img src="https://avatars.githubusercontent.com/u/57671822?s=200&v=4" alt="zama logo" width="120" />
+</p>
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-Foundry consists of:
 
--   **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
--   **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
--   **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
--   **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+### Install zama-lib
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
+Install this repo as a Foundry library into your project using forge:
 
 ```shell
-$ forge build
+# clone into your project's lib/ directory
+$ forge install https://github.com/jamesatomc/zama-lib.git
+
 ```
 
-### Test
+Once installed the library will live under lib/zama-lib. Import from your contracts or tests like:
 
-```shell
-$ forge test
+```solidity
+import {FHE, euint32, externalEuint32} from "lib/zama-lib/src/FHE.sol";
+import {SepoliaConfig} from "lib/zama-lib/src/ZamaConfig.sol";
 ```
 
-### Format
+To update later:
 
 ```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/FHECounter.s.sol:FHECounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+$ forge update
 ```
