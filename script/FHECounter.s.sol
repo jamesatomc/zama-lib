@@ -5,7 +5,6 @@ import "../lib/forge-std/src/Script.sol";
 import "src/FHECounter.sol";
 
 contract FHECounterScript is Script {
-
     function run() external {
         vm.startBroadcast();
 

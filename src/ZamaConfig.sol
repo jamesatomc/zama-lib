@@ -3,7 +3,6 @@ pragma solidity ^0.8.30;
 
 import {SepoliaZamaOracleAddress} from "./address/ZamaOracleAddress.sol";
 import {FHE} from "./FHE.sol";
-
 import {CoprocessorConfig} from "./Impl.sol";
 
 /**
@@ -19,13 +18,12 @@ library ZamaConfig {
     }
 
     function getSepoliaConfig() internal pure returns (CoprocessorConfig memory) {
-        return
-            CoprocessorConfig({
-                ACLAddress: 0x687820221192C5B662b25367F70076A37bc79b6c,
-                CoprocessorAddress: 0x848B0066793BcC60346Da1F49049357399B8D595,
-                DecryptionOracleAddress: SepoliaZamaOracleAddress,
-                KMSVerifierAddress: 0x1364cBBf2cDF5032C47d8226a6f6FBD2AFCDacAC
-            });
+        return CoprocessorConfig({
+            ACLAddress: 0x687820221192C5B662b25367F70076A37bc79b6c,
+            CoprocessorAddress: 0x848B0066793BcC60346Da1F49049357399B8D595,
+            DecryptionOracleAddress: SepoliaZamaOracleAddress,
+            KMSVerifierAddress: 0x1364cBBf2cDF5032C47d8226a6f6FBD2AFCDacAC
+        });
     }
 
     function getEthereumProtocolId() internal pure returns (uint256) {
@@ -36,13 +34,12 @@ library ZamaConfig {
     function getEthereumConfig() internal pure returns (CoprocessorConfig memory) {
         /// @note The addresses below are placeholders and should be replaced with actual addresses
         /// once deployed on the Ethereum mainnet.
-        return
-            CoprocessorConfig({
-                ACLAddress: address(0),
-                CoprocessorAddress: address(0),
-                DecryptionOracleAddress: address(0),
-                KMSVerifierAddress: address(0)
-            });
+        return CoprocessorConfig({
+            ACLAddress: address(0),
+            CoprocessorAddress: address(0),
+            DecryptionOracleAddress: address(0),
+            KMSVerifierAddress: address(0)
+        });
     }
 }
 

@@ -230,12 +230,9 @@ interface IFHEVMExecutor {
      * @param inputType       Input type.
      * @return result         Result.
      */
-    function verifyCiphertext(
-        bytes32 inputHandle,
-        address callerAddress,
-        bytes memory inputProof,
-        FheType inputType
-    ) external returns (bytes32 result);
+    function verifyInput(bytes32 inputHandle, address callerAddress, bytes memory inputProof, FheType inputType)
+        external
+        returns (bytes32 result);
 
     /**
      * @notice          Performs the casting to a target type.
@@ -630,7 +627,7 @@ library Impl {
      */
     function verify(bytes32 inputHandle, bytes memory inputProof, FheType toType) internal returns (bytes32 result) {
         CoprocessorConfig storage $ = getCoprocessorConfig();
-        result = IFHEVMExecutor($.CoprocessorAddress).verifyCiphertext(inputHandle, msg.sender, inputProof, toType);
+        result = IFHEVMExecutor($.CoprocessorAddress).verifyInput(inputHandle, msg.sender, inputProof, toType);
         IACL($.ACLAddress).allowTransient(result, msg.sender);
     }
 
